@@ -11,3 +11,4 @@ log/
 *.swp
 *~
 .DS_Store
+maps/*.db
