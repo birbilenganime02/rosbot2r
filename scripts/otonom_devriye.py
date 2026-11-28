@@ -25,6 +25,11 @@ class OtonomSlalomDevriye(Node):
         self.sag_mesafe = 10.0
         self.donuyor = False
 
+        # 4 tek yonlu gecis (2 gidis + 2 gelis) sonrasi otomatik durma
+        self.tur_sayaci = 0
+        self.maksimum_tur = 4
+        self.gorev_bitti = False
+
     def odom_cb(self, msg):
         self.x = msg.pose.pose.position.x
         self.y = msg.pose.pose.position.y
@@ -43,11 +48,11 @@ class OtonomSlalomDevriye(Node):
             aci = msg.angle_min + i * msg.angle_increment
             aci = (aci + math.pi) % (2.0 * math.pi) - math.pi
 
-            if -0.45 <= aci <= 0.45:
+            if -0.50 <= aci <= 0.50:
                 on_vals.append(r)
-            elif 0.45 < aci <= 1.35:
+            elif 0.50 < aci <= 1.40:
                 sol_vals.append(r)
-            elif -1.35 <= aci < -0.45:
+            elif -1.40 <= aci < -0.50:
                 sag_vals.append(r)
 
         self.on_mesafe = min(on_vals) if on_vals else 10.0
@@ -57,38 +62,50 @@ class OtonomSlalomDevriye(Node):
     def control_loop(self):
         t = Twist()
 
-        # Koridor sonuna ulasinca hedef yonunu tersine cevir
+        # Gorev tamamlandiysa araci tamamen durdur
+        if self.gorev_bitti:
+            self.pub.publish(t)
+            return
+
+        # Koridor sonuna ulasinca tur sayacini artir ve yon degistir
         if abs(self.hedef_x - self.x) < 0.7:
+            self.tur_sayaci += 1
+            self.get_logger().info(f"Tur tamamlandi: {self.tur_sayaci}/{self.maksimum_tur}")
+            if self.tur_sayaci >= self.maksimum_tur:
+                self.gorev_bitti = True
+                self.pub.publish(Twist())
+                self.get_logger().info("Haritalama devriyesi tamamlandi, arac durduruldu.")
+                return
             self.hedef_x = -9.0 if self.hedef_x > 0 else 9.0
             self.donuyor = True
 
         hedef_yaw = 0.0 if self.hedef_x > self.x else math.pi
         yaw_err = (hedef_yaw - self.yaw + math.pi) % (2.0 * math.pi) - math.pi
 
-        # 1. U-donusu tamamlaniyor
+        # 1. U-donusu (Gidis/Gelis donusu)
         if self.donuyor:
-            if abs(yaw_err) > 0.22:
+            if abs(yaw_err) > 0.20:
                 t.linear.x = 0.0
-                t.angular.z = 0.85 if yaw_err > 0 else -0.85
+                t.angular.z = 0.80 if yaw_err > 0 else -0.80
                 self.pub.publish(t)
                 return
             else:
                 self.donuyor = False
 
-        # 2. Acil carpisma onleme (insana veya duvara cok yaklasirsa dur ve acik tarafa don)
-        if self.on_mesafe < 0.55:
+        # 2. Acil carpisma onleme (0.60m altinda kesin dur ve acik tarafa don)
+        if self.on_mesafe < 0.60:
             t.linear.x = 0.0
-            t.angular.z = 0.9 if self.sol_mesafe >= self.sag_mesafe else -0.9
-        # 3. Slalom manevrasi (1.25m icinde insan algilanirsa acik tarafa yumusak kavisle gec)
-        elif self.on_mesafe < 1.25:
-            t.linear.x = 0.28
+            t.angular.z = 0.95 if self.sol_mesafe >= self.sag_mesafe else -0.95
+        # 3. Slalom manevrasi (1.35m icinde insan algilanirsa acik tarafa yumusak gecis)
+        elif self.on_mesafe < 1.35:
+            t.linear.x = 0.25
             yon = 1.0 if self.sol_mesafe >= self.sag_mesafe else -1.0
-            t.angular.z = yon * 0.95
-        # 4. Normal koridor seyri (koridor ortasina ve hedef acisina hizalan)
+            t.angular.z = yon * 0.90
+        # 4. Normal koridor seyri (duz ilerle ve koridor eksenine hizalan)
         else:
-            t.linear.x = 0.45
+            t.linear.x = 0.40
             merkez_duzeltme = -0.35 * self.y if self.hedef_x > 0 else 0.35 * self.y
-            t.angular.z = max(-0.8, min(0.8, 1.2 * yaw_err + merkez_duzeltme))
+            t.angular.z = max(-0.75, min(0.75, 1.2 * yaw_err + merkez_duzeltme))
 
         self.pub.publish(t)
 
