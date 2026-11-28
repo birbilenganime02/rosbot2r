@@ -556,7 +556,7 @@
 
   
   <model name="insan_1">
-    <static>false</static>
+    <static>true</static>
     <pose>-8.0 -1.7 0 0 0 1.57</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -637,7 +637,7 @@
   </model>
 
   <model name="insan_2">
-    <static>false</static>
+    <static>true</static>
     <pose>-4.8 1.7 0 0 0 -1.57</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -718,7 +718,7 @@
   </model>
 
   <model name="insan_3">
-    <static>false</static>
+    <static>true</static>
     <pose>-1.6 -1.7 0 0 0 1.57</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -799,7 +799,7 @@
   </model>
 
   <model name="insan_4">
-    <static>false</static>
+    <static>true</static>
     <pose>1.6 1.7 0 0 0 -1.57</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -880,7 +880,7 @@
   </model>
 
   <model name="insan_5">
-    <static>false</static>
+    <static>true</static>
     <pose>4.8 -1.7 0 0 0 1.57</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -961,7 +961,7 @@
   </model>
 
   <model name="insan_6">
-    <static>false</static>
+    <static>true</static>
     <pose>8.0 1.7 0 0 0 -1.57</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -1042,7 +1042,7 @@
   </model>
 
   <model name="insan_7">
-    <static>false</static>
+    <static>true</static>
     <pose>-9.5 1.1 0 0 0 0.0</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -1123,7 +1123,7 @@
   </model>
 
   <model name="insan_8">
-    <static>false</static>
+    <static>true</static>
     <pose>9.5 -1.1 0 0 0 3.14</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -1204,7 +1204,7 @@
   </model>
 
   <model name="insan_9">
-    <static>false</static>
+    <static>true</static>
     <pose>-6.5 -0.9 0 0 0 0.0</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -1285,7 +1285,7 @@
   </model>
 
   <model name="insan_10">
-    <static>false</static>
+    <static>true</static>
     <pose>6.5 0.9 0 0 0 3.14</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -1366,7 +1366,7 @@
   </model>
 
   <model name="insan_11">
-    <static>false</static>
+    <static>true</static>
     <pose>-3.0 1.2 0 0 0 0.0</pose>
     <link name="base_link">
       <gravity>true</gravity>
@@ -1447,7 +1447,7 @@
   </model>
 
   <model name="insan_12">
-    <static>false</static>
+    <static>true</static>
     <pose>3.0 -1.2 0 0 0 3.14</pose>
     <link name="base_link">
       <gravity>true</gravity>
