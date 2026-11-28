@@ -43,7 +43,7 @@ def generate_launch_description():
     spawn_entity = Node(
         package='gazebo_ros',
         executable='spawn_entity.py',
-        arguments=['-file', urdf_file, '-entity', 'rosbot2r', '-x', '-10.5', '-y', '0.0', '-z', '0.2', '-Y', '0.0'],
+        arguments=['-file', urdf_file, '-entity', 'rosbot2r', '-x', '-11.3', '-y', '0.0', '-z', '0.2', '-Y', '0.0'],
         output='screen'
     )
 

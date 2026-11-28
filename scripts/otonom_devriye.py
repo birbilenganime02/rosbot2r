@@ -7,119 +7,133 @@ from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import LaserScan
 
-class OtonomSlalomDevriye(Node):
+
+def norm_angle(a):
+    return (a + math.pi) % (2.0 * math.pi) - math.pi
+
+
+class KoridorDevriye(Node):
     def __init__(self):
         super().__init__("otonom_devriye")
+
         self.pub = self.create_publisher(Twist, "/cmd_vel", 10)
-        self.odom_sub = self.create_subscription(Odometry, "/odom", self.odom_cb, 10)
-        self.scan_sub = self.create_subscription(LaserScan, "/scan", self.scan_cb, qos_profile_sensor_data)
-        self.timer = self.create_timer(0.05, self.control_loop)
+        self.create_subscription(Odometry, "/odom", self.odom_cb, 10)
+        self.create_subscription(LaserScan, "/scan", self.scan_cb, qos_profile_sensor_data)
 
-        self.x = 0.0
-        self.y = 0.0
-        self.yaw = 0.0
-        self.hedef_x = 9.0
+        self.x = None
+        self.y = None
+        self.yaw = None
+        self.lidar_min = 10.0
 
-        self.on_mesafe = 10.0
-        self.sol_mesafe = 10.0
-        self.sag_mesafe = 10.0
-        self.donuyor = False
+        self.x0 = None
+        self.y0 = None
+        # 24m koridorda -11.3 spawn'dan son duvara ~22.5m var; duvara girmeden 20.5m'de doner
+        self.mesafe_hedef = 20.5
+        self.durum = "GIT"   # GIT -> DON -> GEL -> BITTI
 
-        # 4 tek yonlu gecis (2 gidis + 2 gelis) sonrasi otomatik durma
-        self.tur_sayaci = 0
-        self.maksimum_tur = 4
-        self.gorev_bitti = False
+        self.timer = self.create_timer(0.05, self.loop)
 
-    def odom_cb(self, msg):
-        self.x = msg.pose.pose.position.x
-        self.y = msg.pose.pose.position.y
+    def odom_cb(self, msg: Odometry):
+        px = msg.pose.pose.position.x
+        py = msg.pose.pose.position.y
         q = msg.pose.pose.orientation
-        self.yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
-
-    def scan_cb(self, msg):
-        n = len(msg.ranges)
-        if n == 0:
+        if not (math.isfinite(px) and math.isfinite(py)):
             return
+        self.x = float(px)
+        self.y = float(py)
+        self.yaw = math.atan2(
+            2.0 * (q.w * q.z + q.x * q.y),
+            1.0 - 2.0 * (q.y * q.y + q.z * q.z),
+        )
+        if self.x0 is None:
+            self.x0 = self.x
+            self.y0 = self.y
+            self.get_logger().info(f"Baslangic odom: ({self.x0:.2f}, {self.y0:.2f}), hedef mesafe: {self.mesafe_hedef:.1f}m")
 
-        on_vals, sol_vals, sag_vals = [], [], []
-        for i, r in enumerate(msg.ranges):
-            if not math.isfinite(r) or r < msg.range_min or r > msg.range_max:
-                continue
-            aci = msg.angle_min + i * msg.angle_increment
-            aci = (aci + math.pi) % (2.0 * math.pi) - math.pi
-
-            if -0.50 <= aci <= 0.50:
-                on_vals.append(r)
-            elif 0.50 < aci <= 1.40:
-                sol_vals.append(r)
-            elif -1.40 <= aci < -0.50:
-                sag_vals.append(r)
-
-        self.on_mesafe = min(on_vals) if on_vals else 10.0
-        self.sol_mesafe = sum(sol_vals) / len(sol_vals) if sol_vals else 10.0
-        self.sag_mesafe = sum(sag_vals) / len(sag_vals) if sag_vals else 10.0
-
-    def control_loop(self):
-        t = Twist()
-
-        # Gorev tamamlandiysa araci tamamen durdur
-        if self.gorev_bitti:
-            self.pub.publish(t)
+    def scan_cb(self, msg: LaserScan):
+        if not msg.ranges:
             return
+        on = [
+            d for i, d in enumerate(msg.ranges)
+            if math.isfinite(d)
+            and msg.range_min <= d <= msg.range_max
+            and -0.15 <= norm_angle(msg.angle_min + i * msg.angle_increment) <= 0.15
+        ]
+        self.lidar_min = min(on) if on else 10.0
 
-        # Koridor sonuna ulasinca tur sayacini artir ve yon degistir
-        if abs(self.hedef_x - self.x) < 0.7:
-            self.tur_sayaci += 1
-            self.get_logger().info(f"Tur tamamlandi: {self.tur_sayaci}/{self.maksimum_tur}")
-            if self.tur_sayaci >= self.maksimum_tur:
-                self.gorev_bitti = True
+    def dur(self):
+        try:
+            if rclpy.ok():
                 self.pub.publish(Twist())
-                self.get_logger().info("Haritalama devriyesi tamamlandi, arac durduruldu.")
+        except Exception:
+            pass
+
+    def duz_git(self, hedef_yaw, ileri_yon):
+        y_hata = (self.y - self.y0) if ileri_yon else (self.y0 - self.y)
+        istenen_yaw = norm_angle(hedef_yaw - 0.12 * max(-1.0, min(1.0, y_hata)))
+        aci_hata = norm_angle(istenen_yaw - self.yaw)
+
+        cmd = Twist()
+        cmd.linear.x = 0.35
+        cmd.angular.z = max(-0.20, min(0.20, 0.70 * aci_hata))
+        return cmd
+
+    def loop(self):
+        if self.x is None or self.yaw is None or self.x0 is None:
+            return
+        if self.durum == "BITTI":
+            self.dur()
+            return
+
+        gidilen = self.x - self.x0
+
+        if self.durum == "GIT":
+            if gidilen >= self.mesafe_hedef or (gidilen > 14.0 and self.lidar_min < 1.80):
+                self.dur()
+                self.durum = "DON"
+                self.get_logger().info(f"Son uca varildi (gidilen={gidilen:.2f}m, lidar={self.lidar_min:.2f}m). 180 derece donuluyor...")
                 return
-            self.hedef_x = -9.0 if self.hedef_x > 0 else 9.0
-            self.donuyor = True
+            self.pub.publish(self.duz_git(0.0, ileri_yon=True))
+            return
 
-        hedef_yaw = 0.0 if self.hedef_x > self.x else math.pi
-        yaw_err = (hedef_yaw - self.yaw + math.pi) % (2.0 * math.pi) - math.pi
-
-        # 1. U-donusu (Gidis/Gelis donusu)
-        if self.donuyor:
-            if abs(yaw_err) > 0.20:
-                t.linear.x = 0.0
-                t.angular.z = 0.80 if yaw_err > 0 else -0.80
-                self.pub.publish(t)
+        if self.durum == "DON":
+            aci_hata = norm_angle(math.pi - self.yaw)
+            if abs(aci_hata) <= 0.06:
+                self.dur()
+                self.durum = "GEL"
+                self.get_logger().info("180 derece donus tamamlandi. Baslangica geri donuluyor...")
                 return
-            else:
-                self.donuyor = False
+            cmd = Twist()
+            cmd.linear.x = 0.0
+            cmd.angular.z = max(-0.60, min(0.60, 1.30 * aci_hata))
+            if abs(cmd.angular.z) < 0.22:
+                cmd.angular.z = 0.22 if aci_hata > 0 else -0.22
+            self.pub.publish(cmd)
+            return
 
-        # 2. Acil carpisma onleme (0.60m altinda kesin dur ve acik tarafa don)
-        if self.on_mesafe < 0.60:
-            t.linear.x = 0.0
-            t.angular.z = 0.95 if self.sol_mesafe >= self.sag_mesafe else -0.95
-        # 3. Slalom manevrasi (1.35m icinde insan algilanirsa acik tarafa yumusak gecis)
-        elif self.on_mesafe < 1.35:
-            t.linear.x = 0.25
-            yon = 1.0 if self.sol_mesafe >= self.sag_mesafe else -1.0
-            t.angular.z = yon * 0.90
-        # 4. Normal koridor seyri (duz ilerle ve koridor eksenine hizalan)
-        else:
-            t.linear.x = 0.40
-            merkez_duzeltme = -0.35 * self.y if self.hedef_x > 0 else 0.35 * self.y
-            t.angular.z = max(-0.75, min(0.75, 1.2 * yaw_err + merkez_duzeltme))
+        if self.durum == "GEL":
+            if gidilen <= 0.30:
+                self.dur()
+                self.durum = "BITTI"
+                self.get_logger().info(f"Baslangic noktasina geri donuldu (gidilen={gidilen:.2f}m). Harita hazir!")
+                return
+            self.pub.publish(self.duz_git(math.pi, ileri_yon=False))
+            return
 
-        self.pub.publish(t)
 
 def main():
     rclpy.init()
-    node = OtonomSlalomDevriye()
+    node = KoridorDevriye()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:
         pass
     finally:
-        node.pub.publish(Twist())
+        node.dur()
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
+
 
 if __name__ == "__main__":
     main()
