@@ -74,8 +74,8 @@ class KoridorDevriye(Node):
         aci_hata = norm_angle(istenen_yaw - self.yaw)
 
         cmd = Twist()
-        cmd.linear.x = 0.35
-        cmd.angular.z = max(-0.20, min(0.20, 0.70 * aci_hata))
+        cmd.linear.x = 0.20
+        cmd.angular.z = max(-0.14, min(0.14, 0.50 * aci_hata))
         return cmd
 
     def loop(self):
@@ -105,9 +105,9 @@ class KoridorDevriye(Node):
                 return
             cmd = Twist()
             cmd.linear.x = 0.0
-            cmd.angular.z = max(-0.60, min(0.60, 1.30 * aci_hata))
-            if abs(cmd.angular.z) < 0.22:
-                cmd.angular.z = 0.22 if aci_hata > 0 else -0.22
+            cmd.angular.z = max(-0.40, min(0.40, 0.90 * aci_hata))
+            if abs(cmd.angular.z) < 0.16:
+                cmd.angular.z = 0.16 if aci_hata > 0 else -0.16
             self.pub.publish(cmd)
             return
 
