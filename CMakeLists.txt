@@ -12,4 +12,10 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(PROGRAMS scripts/tek_surucu.py DESTINATION lib/${PROJECT_NAME})
 ament_package()
+
+install(PROGRAMS
+  scripts/akilli_yol_bulucu.py
+  DESTINATION lib/${PROJECT_NAME}
+)
