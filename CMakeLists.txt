@@ -20,6 +20,18 @@ install(PROGRAMS
   DESTINATION lib/${PROJECT_NAME}
 )
 
+
+install(DIRECTORY
+  launch worlds rviz
+  DESTINATION share/${PROJECT_NAME}
+)
+
+
+install(PROGRAMS
+  scripts/yaya_yogunluk.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
 
 install(PROGRAMS
