@@ -1,6 +1,6 @@
 import os
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.substitutions import FindPackageShare
@@ -13,12 +13,11 @@ def generate_launch_description():
         "launch",
         "rtabmap.launch.py",
     )
-    devriye_script = "/root/rosbot_ws/src/rosbot2r/scripts/otonom_devriye.py"
 
     world_arg = DeclareLaunchArgument(
         "world",
-        default_value="sabit_insanli_koridor.world",
-        description="Dunya dosyasi",
+        default_value="kalabalik_dunya.world",
+        description="Gazebo dunya dosyasi",
     )
 
     gazebo_launch = IncludeLaunchDescription(
@@ -53,14 +52,14 @@ def generate_launch_description():
                         "--Grid/MaxGroundHeight 0.05 "
                         "--Grid/MinObstacleHeight 0.05 "
                         "--Grid/MaxObstacleHeight 2.5 "
-                        "--Grid/RayTracing false "
+                        "--Grid/RayTracing true "
                         "--Grid/3D false "
                         "--Grid/CellSize 0.02 "
                         "--Grid/ProbHit 0.99 "
                         "--Grid/ProbMiss 0.01 "
-                        "--Grid/OccupancyThr 0.15 "
-                        "--Grid/NoiseFilteringRadius 0.02 "
-                        "--Grid/NoiseFilteringMinNeighbors 1 "
+                        "--Grid/OccupancyThr 0.25 "
+                        "--Grid/NoiseFilteringRadius 0.05 "
+                        "--Grid/NoiseFilteringMinNeighbors 3 "
                         "--Grid/RangeMax 16.0"
                     ),
                     "rgb_topic": "/camera/depth_camera/image_raw",
@@ -78,19 +77,8 @@ def generate_launch_description():
         ],
     )
 
-    devriye_node = TimerAction(
-        period=10.0,
-        actions=[
-            ExecuteProcess(
-                cmd=["python3", devriye_script, "--ros-args", "-p", "use_sim_time:=true"],
-                output="screen",
-            )
-        ],
-    )
-
     return LaunchDescription([
         world_arg,
         gazebo_launch,
         rtabmap_launch,
-        devriye_node,
     ])

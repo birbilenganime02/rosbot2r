@@ -15,8 +15,20 @@ def generate_launch_description():
         launch_arguments={"world": "kalabalik_dunya.world"}.items(),
     )
 
-    yol_bulucu_cmd = TimerAction(
+    yayalar_cmd = TimerAction(
         period=4.0,
+        actions=[
+            Node(
+                package="rosbot2r",
+                executable="koridor_yayalari.py",
+                name="koridor_yayalari",
+                output="screen",
+            )
+        ],
+    )
+
+    yol_bulucu_cmd = TimerAction(
+        period=4.5,
         actions=[
             Node(
                 package="rosbot2r",
@@ -26,11 +38,11 @@ def generate_launch_description():
                 parameters=[{
                     "goal_x": 10.5,
                     "goal_y": 0.0,
-                    "max_speed": 0.36,
-                    "max_turn_rate": 1.85,
-                    "danger_dist": 1.05,
-                    "stop_dist": 0.45,
-                    "min_wall_dist": 0.42,
+                    "max_speed": 0.78,
+                    "max_turn_rate": 2.85,
+                    "danger_dist": 4.25,
+                    "stop_dist": 1.45,
+                    "min_wall_dist": 0.46,
                 }],
             )
         ],
@@ -38,5 +50,6 @@ def generate_launch_description():
 
     return LaunchDescription([
         gazebo_cmd,
+        yayalar_cmd,
         yol_bulucu_cmd,
     ])

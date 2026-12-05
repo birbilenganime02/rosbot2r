@@ -641,7 +641,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_1_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -734,7 +734,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_2_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -827,7 +827,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_3_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -920,7 +920,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_4_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1013,7 +1013,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_5_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1106,7 +1106,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_6_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1199,7 +1199,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_7_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1292,7 +1292,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_8_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1385,7 +1385,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_9_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1478,7 +1478,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_10_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1571,7 +1571,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_11_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
@@ -1664,7 +1664,7 @@
       </ros>
       <update_rate>30</update_rate>
       <publish_rate>10</publish_rate>
-      <publish_odom>false</publish_odom>
+      <publish_odom>true</publish_odom>
       <publish_odom_tf>false</publish_odom_tf>
       <odometry_frame>insan_12_odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>

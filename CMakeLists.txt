@@ -13,6 +13,13 @@ install(
 )
 
 install(PROGRAMS scripts/tek_surucu.py DESTINATION lib/${PROJECT_NAME})
+
+install(PROGRAMS
+  scripts/dinamik_yol_bulucu.py
+  scripts/koridor_yayalari.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
 
 install(PROGRAMS
