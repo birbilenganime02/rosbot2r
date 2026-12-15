@@ -11,7 +11,13 @@ from std_msgs.msg import Bool
 class KoridorYayalari(Node):
     def __init__(self):
         super().__init__("koridor_yayalari")
-        self.names = [f"insan_{i}" for i in range(1, 13)]
+        self.declare_parameter("seed", 1)
+        self.declare_parameter("yaya_sayisi", 12)
+        self.seed = int(self.get_parameter("seed").value)
+        self.yaya_sayisi = max(0, int(self.get_parameter("yaya_sayisi").value))
+        self.rng = random.Random(self.seed)
+        self.get_logger().info(f"KoridorYayalari baslatildi: seed={self.seed}, yaya_sayisi={self.yaya_sayisi}")
+        self.names = [f"insan_{i}" for i in range(1, self.yaya_sayisi + 1)]
         self.x_min, self.x_max = -8.8, 8.8
         self.edge_y = 0.36
         self.y_bound = 0.42
@@ -105,7 +111,7 @@ class KoridorYayalari(Node):
             self.tum_yayalari_durdur()
 
     def sonraki_x(self, idx: int, self_name: str, current_x: float, x_dir: float) -> float:
-        ahead_x = max(self.x_min + 0.6, min(self.x_max - 0.6, self.robot_x + random.uniform(0.6, 3.6)))
+        ahead_x = max(self.x_min + 0.6, min(self.x_max - 0.6, self.robot_x + self.rng.uniform(0.6, 3.6)))
         want_robot_area = self.attracted_to_robot.get(self_name, False) or (
             abs(current_x - self.robot_x) < 5.5 and idx % 3 != 0
         )
