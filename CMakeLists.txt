@@ -36,5 +36,7 @@ ament_package()
 
 install(PROGRAMS
   scripts/akilli_yol_bulucu.py
+  scripts/nav2_adaptif_yonetici.py
+  scripts/kosu_kaydet.py
   DESTINATION lib/${PROJECT_NAME}
 )
