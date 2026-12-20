@@ -1,0 +1,559 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="default">
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://sun</uri></include>
+
+  <!-- AYDINLIK KORIDOR ISIKLANDIRMASI -->
+  <scene>
+    <ambient>0.72 0.72 0.74 1</ambient>
+    <background>0.86 0.88 0.91 1</background>
+    <shadows>false</shadows>
+  </scene>
+  <gui fullscreen='0'>
+    <camera name='user_camera'>
+      <pose>-14.5 0.0 6.5 0.0 0.42 0.0</pose>
+      <view_controller>orbit</view_controller>
+      <projection_type>perspective</projection_type>
+    </camera>
+  </gui>
+
+  <!-- GENISLETILMIS UZUN KORIDOR ZEMINI (24m x 5.0m) -->
+  <model name="koridor_zemini">
+    <static>true</static>
+    <pose>0 0 0.023 0 0 0</pose>
+    <link name="link">
+      <collision name="zemin_col">
+        <geometry><box><size>24.0 5.0 0.046</size></box></geometry>
+      </collision>
+      <visual name="zemin">
+        <geometry><box><size>24.0 5.0 0.046</size></box></geometry>
+        <material>
+          <ambient>0.85 0.80 0.70 1</ambient>
+          <diffuse>0.94 0.89 0.78 1</diffuse>
+          <specular>0.35 0.35 0.35 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- KORIDOR ORTA KILAVUZ SERIDI -->
+  <model name="koridor_serit">
+    <static>true</static>
+    <pose>0 0 0.048 0 0 0</pose>
+    <link name="link">
+      <visual name="orta_serit">
+        <geometry><box><size>23.6 1.20 0.0008</size></box></geometry>
+        <material>
+          <ambient>0.22 0.30 0.42 1</ambient>
+          <diffuse>0.28 0.38 0.52 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- KORIDOR FAYANS DERZ CIZGILERI (1m aralikli) -->
+  <model name="koridor_derzleri">
+    <static>true</static>
+    <pose>0 0 0.047 0 0 0</pose>
+    <link name="link">
+      <visual name="x_1">
+        <pose>-11 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_2">
+        <pose>-10 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_3">
+        <pose>-9 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_4">
+        <pose>-8 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_5">
+        <pose>-7 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_6">
+        <pose>-6 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_7">
+        <pose>-5 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_8">
+        <pose>-4 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_9">
+        <pose>-3 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_10">
+        <pose>-2 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_11">
+        <pose>-1 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_12">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_13">
+        <pose>1 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_14">
+        <pose>2 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_15">
+        <pose>3 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_16">
+        <pose>4 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_17">
+        <pose>5 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_18">
+        <pose>6 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_19">
+        <pose>7 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_20">
+        <pose>8 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_21">
+        <pose>9 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_22">
+        <pose>10 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="x_23">
+        <pose>11 0 0 0 0 0</pose>
+        <geometry><box><size>0.015 5.0 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="y_1">
+        <pose>0 -1.5 0 0 0 0</pose>
+        <geometry><box><size>24.0 0.015 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="y_2">
+        <pose>0 -0.5 0 0 0 0</pose>
+        <geometry><box><size>24.0 0.015 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="y_3">
+        <pose>0 0.5 0 0 0 0</pose>
+        <geometry><box><size>24.0 0.015 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+      <visual name="y_4">
+        <pose>0 1.5 0 0 0 0</pose>
+        <geometry><box><size>24.0 0.015 0.0005</size></box></geometry>
+        <material><ambient>0.68 0.63 0.54 1</ambient><diffuse>0.76 0.71 0.61 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- 4 ADET UZATILMIS KORIDOR DUVARI (24m x 5.0m, 2.7m Yukseklik, Supurgelikli) -->
+  <model name="duvar_kuzey">
+    <static>true</static>
+    <pose>0 2.5 1.35 0 0 0</pose>
+    <link name="link">
+      <collision name="col"><geometry><box><size>24.16 0.16 2.7</size></box></geometry></collision>
+      <visual name="duvar">
+        <geometry><box><size>24.16 0.16 2.7</size></box></geometry>
+        <material><ambient>0.54 0.56 0.59 1</ambient><diffuse>0.64 0.66 0.69 1</diffuse></material>
+      </visual>
+      <visual name="supurgelik">
+        <pose>0 -0.005 -1.25 0 0 0</pose>
+        <geometry><box><size>24.16 0.17 0.2</size></box></geometry>
+        <material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="duvar_guney">
+    <static>true</static>
+    <pose>0 -2.5 1.35 0 0 0</pose>
+    <link name="link">
+      <collision name="col"><geometry><box><size>24.16 0.16 2.7</size></box></geometry></collision>
+      <visual name="duvar">
+        <geometry><box><size>24.16 0.16 2.7</size></box></geometry>
+        <material><ambient>0.54 0.56 0.59 1</ambient><diffuse>0.64 0.66 0.69 1</diffuse></material>
+      </visual>
+      <visual name="supurgelik">
+        <pose>0 0.005 -1.25 0 0 0</pose>
+        <geometry><box><size>24.16 0.17 0.2</size></box></geometry>
+        <material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="duvar_dogu">
+    <static>true</static>
+    <pose>12.0 0 1.35 0 0 0</pose>
+    <link name="link">
+      <collision name="col"><geometry><box><size>0.16 5.0 2.7</size></box></geometry></collision>
+      <visual name="duvar">
+        <geometry><box><size>0.16 5.0 2.7</size></box></geometry>
+        <material><ambient>0.54 0.56 0.59 1</ambient><diffuse>0.64 0.66 0.69 1</diffuse></material>
+      </visual>
+      <visual name="supurgelik">
+        <pose>-0.005 0 -1.25 0 0 0</pose>
+        <geometry><box><size>0.17 5.0 0.2</size></box></geometry>
+        <material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="duvar_bati">
+    <static>true</static>
+    <pose>-12.0 0 1.35 0 0 0</pose>
+    <link name="link">
+      <collision name="col"><geometry><box><size>0.16 5.0 2.7</size></box></geometry></collision>
+      <visual name="duvar">
+        <geometry><box><size>0.16 5.0 2.7</size></box></geometry>
+        <material><ambient>0.54 0.56 0.59 1</ambient><diffuse>0.64 0.66 0.69 1</diffuse></material>
+      </visual>
+      <visual name="supurgelik">
+        <pose>0.005 0 -1.25 0 0 0</pose>
+        <geometry><box><size>0.17 5.0 0.2</size></box></geometry>
+        <material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_kuzey_1">
+    <static>true</static>
+    <pose>-7.5 2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 -0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 -0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 -0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_kuzey_2">
+    <static>true</static>
+    <pose>-2.5 2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 -0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 -0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 -0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_kuzey_3">
+    <static>true</static>
+    <pose>2.5 2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 -0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 -0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 -0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_kuzey_4">
+    <static>true</static>
+    <pose>7.5 2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 -0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 -0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 -0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_guney_1">
+    <static>true</static>
+    <pose>-7.5 -2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_guney_2">
+    <static>true</static>
+    <pose>-2.5 -2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_guney_3">
+    <static>true</static>
+    <pose>2.5 -2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_guney_4">
+    <static>true</static>
+    <pose>7.5 -2.41 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.08 0 0 0</pose>
+        <geometry><box><size>1.16 0.04 2.16</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat">
+        <pose>0 0.008 1.05 0 0 0</pose>
+        <geometry><box><size>1.02 0.045 2.08</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol">
+        <pose>0.40 0.04 0.98 0 0 0</pose>
+        <geometry><box><size>0.12 0.03 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="tabela">
+        <pose>0 0.035 1.65 0 0 0</pose>
+        <geometry><box><size>0.36 0.015 0.12</size></box></geometry>
+        <material><ambient>0.12 0.22 0.38 1</ambient><diffuse>0.16 0.30 0.50 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_dogu_cikis">
+    <static>true</static>
+    <pose>11.91 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.12 0 0 0</pose>
+        <geometry><box><size>0.04 1.96 2.24</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat_sol">
+        <pose>-0.008 0.46 1.09 0 0 0</pose>
+        <geometry><box><size>0.045 0.88 2.16</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kanat_sag">
+        <pose>-0.008 -0.46 1.09 0 0 0</pose>
+        <geometry><box><size>0.045 0.88 2.16</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol_sol">
+        <pose>-0.04 0.08 0.98 0 0 0</pose>
+        <geometry><box><size>0.03 0.12 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="kol_sag">
+        <pose>-0.04 -0.08 0.98 0 0 0</pose>
+        <geometry><box><size>0.03 0.12 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="exit_tabela">
+        <pose>-0.03 0 2.36 0 0 0</pose>
+        <geometry><box><size>0.02 0.48 0.16</size></box></geometry>
+        <material><ambient>0.10 0.55 0.20 1</ambient><diffuse>0.15 0.75 0.28 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  <model name="kapi_bati_giris">
+    <static>true</static>
+    <pose>-11.91 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="kasa">
+        <pose>0 0 1.12 0 0 0</pose>
+        <geometry><box><size>0.04 1.96 2.24</size></box></geometry>
+        <material><ambient>0.22 0.14 0.08 1</ambient><diffuse>0.30 0.19 0.11 1</diffuse></material>
+      </visual>
+      <visual name="kanat_sol">
+        <pose>0.008 0.46 1.09 0 0 0</pose>
+        <geometry><box><size>0.045 0.88 2.16</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kanat_sag">
+        <pose>0.008 -0.46 1.09 0 0 0</pose>
+        <geometry><box><size>0.045 0.88 2.16</size></box></geometry>
+        <material><ambient>0.52 0.32 0.16 1</ambient><diffuse>0.65 0.41 0.22 1</diffuse></material>
+      </visual>
+      <visual name="kol_sol">
+        <pose>0.04 0.08 0.98 0 0 0</pose>
+        <geometry><box><size>0.03 0.12 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="kol_sag">
+        <pose>0.04 -0.08 0.98 0 0 0</pose>
+        <geometry><box><size>0.03 0.12 0.03</size></box></geometry>
+        <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.88 0.88 0.90 1</diffuse></material>
+      </visual>
+      <visual name="exit_tabela">
+        <pose>0.03 0 2.36 0 0 0</pose>
+        <geometry><box><size>0.02 0.48 0.16</size></box></geometry>
+        <material><ambient>0.10 0.55 0.20 1</ambient><diffuse>0.15 0.75 0.28 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+  
+  </world>
+</sdf>
